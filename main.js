@@ -1,11 +1,12 @@
 
+
 // ==========================================
 // CONFIGURAÇÕES DA LOJA
 // ==========================================
 
 const STORE = {
   name: "Minha Loja",
-  whatsapp: "5594999999999"
+  whatsapp: "5594988171056"
 };
 
 const CART_STORAGE_KEY = "catalogCart_v1";
@@ -44,7 +45,7 @@ const products = [
     category: "Acessórios",
     price: 89.90,
     image: "https://placehold.co/600x600?text=Relogio",
-    description: "Relógio moderno e elegante."
+    description: ""
   },
   {
     id: 4,
@@ -52,7 +53,7 @@ const products = [
     category: "Acessórios",
     price: 99.90,
     image: "https://placehold.co/600x600?text=Bolsa",
-    description: "Bolsa prática para o dia a dia."
+    description: ""
   },
   {
     id: 5,
@@ -60,10 +61,79 @@ const products = [
     category: "Roupas",
     price: 119.90,
     image: "https://placehold.co/600x600?text=Calca",
-    description: "Calça jeans com ótimo caimento."
+    description: ""
   },
   {
     id: 6,
+    name: "Sandália",
+    category: "Calçados",
+    price: 69.90,
+    image: "https://placehold.co/600x600?text=Sandalia",
+    description: ""
+  },
+  
+  {
+    id: 7,
+    name: "Sandália",
+    category: "Calçados",
+    price: 69.90,
+    image: "https://placehold.co/600x600?text=Sandalia",
+    description: ""
+  
+  },
+    
+  {
+    id: 8,
+    name: "Sandália",
+    category: "Calçados",
+    price: 69.90,
+    image: "https://placehold.co/600x600?text=Sandalia",
+    description: ""
+  
+  
+  },
+  {
+    id: 10,
+    name: "Sandália",
+    category: "Calçados",
+    price: 69.90,
+    image: "https://placehold.co/600x600?text=Sandalia",
+    description: "Sandália confortável e versátil."
+  
+  
+    },
+  {
+    id: 10,
+    name: "Sandália",
+    category: "Calçados",
+    price: 69.90,
+    image: "https://placehold.co/600x600?text=Sandalia",
+    description: "Sandália confortável e versátil."
+  
+  
+    },
+  {
+    id: 11,
+    name: "Sandália",
+    category: "Calçados",
+    price: 69.90,
+    image: "https://placehold.co/600x600?text=Sandalia",
+    description: "Sandália confortável e versátil."
+  
+  
+  },
+  {
+    id: 12,
+    name: "Sandália",
+    category: "Calçados",
+    price: 69.90,
+    image: "https://placehold.co/600x600?text=Sandalia",
+    description: "Sandália confortável e versátil."
+  
+  
+    },
+  {
+    id: 13,
     name: "Sandália",
     category: "Calçados",
     price: 69.90,
@@ -104,12 +174,27 @@ const continueShoppingButton = document.getElementById("continueShopping");
 
 
 // ==========================================
+// PAGINAÇÃO
+// ==========================================
+
+const PRODUCTS_PER_PAGE = 6;
+let currentPage = 1;
+
+const paginationContainer = document.createElement("nav");
+
+paginationContainer.className = "pagination";
+paginationContainer.setAttribute("aria-label", "Páginas de produtos");
+
+productGrid.insertAdjacentElement("afterend", paginationContainer);
+
+
+// ==========================================
 // ESTADO DA LOJA
 // ==========================================
 
 let selectedCategory = "Todos";
 let searchTerm = "";
-let sortOrder = "default";
+let sortOrder = "featured";
 
 
 // ==========================================
@@ -284,17 +369,115 @@ function getCartQuantity() {
 
 
 // ==========================================
+// COMPRAR PRODUTO PELO WHATSAPP
+// ==========================================
+
+function buyProductWhatsApp(id) {
+  const product = getProduct(id);
+
+  if (!product) return;
+
+  const phone = STORE.whatsapp.replace(/\D/g, "");
+
+  if (!phone || phone === "5594999999999") {
+    alert(
+      "Configure o número de WhatsApp da loja no arquivo main.js antes de receber pedidos."
+    );
+
+    return;
+  }
+
+  const message =
+    `Olá! Tenho interesse neste produto da ${STORE.name}.\n\n` +
+    `*Produto:* ${product.name}\n` +
+    `*Preço:* ${formatPrice(product.price)}\n` +
+    `*Quantidade:* 1 unidade\n\n` +
+    `Gostaria de saber mais sobre a disponibilidade.`;
+
+  const whatsappURL =
+    `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+  window.open(whatsappURL, "_blank", "noopener,noreferrer");
+}
+
+
+// ==========================================
+// PAGINAÇÃO DOS PRODUTOS
+// ==========================================
+
+function renderPagination(totalPages) {
+  paginationContainer.innerHTML = "";
+
+  if (totalPages <= 1) return;
+
+  function createButton(label, page, disabled = false, active = false) {
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.textContent = label;
+    button.disabled = disabled;
+
+    if (active) {
+      button.classList.add("active");
+      button.setAttribute("aria-current", "page");
+    }
+
+    button.addEventListener("click", () => {
+      currentPage = page;
+      renderProducts();
+
+      const catalog = document.getElementById("catalogo");
+
+      if (catalog) {
+        catalog.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }
+    });
+
+    paginationContainer.appendChild(button);
+  }
+
+  createButton(
+    "Anterior",
+    currentPage - 1,
+    currentPage === 1
+  );
+
+  for (let page = 1; page <= totalPages; page++) {
+    createButton(
+      page,
+      page,
+      false,
+      page === currentPage
+    );
+  }
+
+  createButton(
+    "Próxima",
+    currentPage + 1,
+    currentPage === totalPages
+  );
+}
+
+
+// ==========================================
 // EXIBIÇÃO DOS PRODUTOS
 // ==========================================
 
 function renderProducts() {
   let filteredProducts = [...products];
 
+  // FILTRAR POR CATEGORIA
+
   if (selectedCategory !== "Todos") {
     filteredProducts = filteredProducts.filter(
       product => product.category === selectedCategory
     );
   }
+
+  // BUSCAR PRODUTOS
 
   if (searchTerm) {
     filteredProducts = filteredProducts.filter(product => {
@@ -308,11 +491,13 @@ function renderProducts() {
     });
   }
 
-  if (sortOrder === "lowest") {
+  // ORDENAR PRODUTOS
+
+  if (sortOrder === "low") {
     filteredProducts.sort((a, b) => a.price - b.price);
   }
 
-  if (sortOrder === "highest") {
+  if (sortOrder === "high") {
     filteredProducts.sort((a, b) => b.price - a.price);
   }
 
@@ -329,14 +514,36 @@ function renderProducts() {
       `${filteredProducts.length} produto(s)`;
   }
 
+  // NENHUM PRODUTO ENCONTRADO
+
   if (filteredProducts.length === 0) {
     emptyState.hidden = false;
+    paginationContainer.innerHTML = "";
     return;
   }
 
   emptyState.hidden = true;
 
-  filteredProducts.forEach(product => {
+  // CALCULAR PAGINAÇÃO
+
+  const totalPages = Math.ceil(
+    filteredProducts.length / PRODUCTS_PER_PAGE
+  );
+
+  currentPage = Math.min(currentPage, totalPages);
+
+  const startIndex = (currentPage - 1) * PRODUCTS_PER_PAGE;
+
+  const productsToShow = filteredProducts.slice(
+    startIndex,
+    startIndex + PRODUCTS_PER_PAGE
+  );
+
+  renderPagination(totalPages);
+
+  // MOSTRAR SOMENTE OS PRODUTOS DA PÁGINA ATUAL
+
+  productsToShow.forEach(product => {
     const card = document.createElement("article");
 
     card.className = "product-card";
@@ -351,6 +558,7 @@ function renderProducts() {
       </div>
 
       <div class="product-info">
+
         <span class="product-category">
           ${escapeHTML(product.category)}
         </span>
@@ -361,25 +569,44 @@ function renderProducts() {
 
         <div class="product-bottom">
           <strong>${formatPrice(product.price)}</strong>
+        </div>
+
+        <div class="product-actions">
 
           <button
-            class="buy-button"
+            class="buy-now-button"
             type="button"
-            data-product-id="${product.id}"
           >
-            🛒 Carrinho
+            Comprar
           </button>
+
+          <button
+            class="add-cart-button"
+            type="button"
+          >
+            Carrinho
+          </button>
+
         </div>
+
       </div>
     `;
 
-    productGrid.appendChild(card);
-  });
+    // BOTÃO COMPRAR
 
-  productGrid.querySelectorAll("[data-product-id]").forEach(button => {
-    button.addEventListener("click", () => {
-      addToCart(button.dataset.productId);
-    });
+    card.querySelector(".buy-now-button")
+      .addEventListener("click", () => {
+        buyProductWhatsApp(product.id);
+      });
+
+    // BOTÃO CARRINHO
+
+    card.querySelector(".add-cart-button")
+      .addEventListener("click", () => {
+        addToCart(product.id);
+      });
+
+    productGrid.appendChild(card);
   });
 }
 
@@ -400,13 +627,18 @@ function renderCategories() {
     const button = document.createElement("button");
 
     button.type = "button";
+
     button.className =
-      category === selectedCategory ? "category active" : "category";
+      category === selectedCategory
+        ? "category active"
+        : "category";
 
     button.textContent = category;
 
     button.addEventListener("click", () => {
       selectedCategory = category;
+      currentPage = 1;
+
       renderCategories();
       renderProducts();
     });
@@ -478,6 +710,7 @@ function renderCart() {
           <div class="cart-item-controls">
 
             <div class="quantity-control">
+
               <button
                 type="button"
                 data-action="decrease"
@@ -493,6 +726,7 @@ function renderCart() {
                 data-id="${product.id}"
                 aria-label="Aumentar quantidade"
               >+</button>
+
             </div>
 
             <button
@@ -505,6 +739,7 @@ function renderCart() {
             </button>
 
           </div>
+
         </div>
       </div>
     `;
@@ -573,8 +808,10 @@ continueShoppingButton.addEventListener("click", closeCart);
 cartOverlay.addEventListener("click", closeCart);
 
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape" &&
-      cartDrawer.classList.contains("active")) {
+  if (
+    event.key === "Escape" &&
+    cartDrawer.classList.contains("active")
+  ) {
     closeCart();
   }
 });
@@ -597,10 +834,13 @@ function checkoutWhatsApp() {
     return;
   }
 
-  let message = `Olá! Gostaria de fazer um pedido na ${STORE.name}.\n\n`;
+  let message =
+    `Olá! Gostaria de fazer um pedido na ${STORE.name}.\n\n`;
 
   cart.forEach(item => {
     const product = getProduct(item.productId);
+
+    if (!product) return;
 
     const subtotal = product.price * item.quantity;
 
@@ -630,11 +870,17 @@ checkoutButton.addEventListener("click", checkoutWhatsApp);
 
 searchInput.addEventListener("input", event => {
   searchTerm = event.target.value.trim().toLowerCase();
+
+  currentPage = 1;
+
   renderProducts();
 });
 
 sortSelect.addEventListener("change", event => {
   sortOrder = event.target.value;
+
+  currentPage = 1;
+
   renderProducts();
 });
 
