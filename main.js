@@ -27,16 +27,16 @@ const products = [
     name: "Camiseta Básica",
     category: "Roupas",
     price: 49.90,
-    image: "https://placehold.co/600x600?text=Camiseta",
-    description: "Camiseta confortável para o dia a dia."
+    image: "aa.jpg",
+    description: ""
   },
   {
     id: 2,
     name: "Tênis Casual",
     category: "Calçados",
     price: 129.90,
-    image: "https://placehold.co/600x600?text=Tenis",
-    description: "Tênis casual para diversas ocasiões."
+    image: "bb.webp",
+    description: ""
   },
   {
     id: 3,
@@ -367,7 +367,7 @@ function renderProducts() {
             type="button"
             data-product-id="${product.id}"
           >
-            Adicionar ao carrinho
+            🛒 Carrinho
           </button>
         </div>
       </div>
