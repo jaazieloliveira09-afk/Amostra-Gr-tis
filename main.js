@@ -28,7 +28,7 @@ const products = [
     name: "Camiseta Básica",
     category: "Roupas",
     price: 49.90,
-    image: "aa.jpg",
+    image: "fotos/aa.jpg",
     description: ""
   },
   {
@@ -36,7 +36,7 @@ const products = [
     name: "Tênis Casual",
     category: "Calçados",
     price: 129.90,
-    image: "bb.webp",
+    image: "fotos/bb.webp",
     description: ""
   },
   {
@@ -44,7 +44,7 @@ const products = [
     name: "Relógio Masculino",
     category: "Acessórios",
     price: 89.90,
-    image: "https://placehold.co/600x600?text=Relogio",
+    image: "fotos/cc.webp",
     description: ""
   },
   {
@@ -52,7 +52,7 @@ const products = [
     name: "Bolsa Feminina",
     category: "Acessórios",
     price: 99.90,
-    image: "https://placehold.co/600x600?text=Bolsa",
+    image: "fotos/dd.webp",
     description: ""
   },
   {
@@ -60,7 +60,7 @@ const products = [
     name: "Calça Jeans",
     category: "Roupas",
     price: 119.90,
-    image: "https://placehold.co/600x600?text=Calca",
+    image: "fotos/ee.webp",
     description: ""
   },
   {
@@ -68,7 +68,7 @@ const products = [
     name: "Sandália",
     category: "Calçados",
     price: 69.90,
-    image: "https://placehold.co/600x600?text=Sandalia",
+    image: "fotos/ff.webp",
     description: ""
   },
   
