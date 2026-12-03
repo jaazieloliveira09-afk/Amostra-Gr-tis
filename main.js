@@ -74,72 +74,191 @@ const products = [
   
   {
     id: 7,
-    name: "Sandália",
-    category: "Calçados",
-    price: 69.90,
-    image: "https://placehold.co/600x600?text=Sandalia",
+    name: "Camisa verde",
+    category: "Roupas",
+    price: 30.00,
+    image: "fotos/gg.webp",
     description: ""
   
   },
     
   {
     id: 8,
-    name: "Sandália",
+    name: "Tênis",
     category: "Calçados",
-    price: 69.90,
-    image: "https://placehold.co/600x600?text=Sandalia",
+    price: 54.00,
+    image: "fotos/hh.webp",
     description: ""
   
   
   },
   {
-    id: 10,
-    name: "Sandália",
-    category: "Calçados",
-    price: 69.90,
-    image: "https://placehold.co/600x600?text=Sandalia",
-    description: "Sandália confortável e versátil."
+    id: 9,
+    name: "Bolsa azul",
+    category: "Acessórios",
+    price: 66.60,
+    image: "fotos/ii.webp",
+    description: ""
   
   
     },
   {
     id: 10,
-    name: "Sandália",
-    category: "Calçados",
-    price: 69.90,
-    image: "https://placehold.co/600x600?text=Sandalia",
-    description: "Sandália confortável e versátil."
+    name: "Camisa social",
+    category: "Roupas",
+    price: 115.00,
+    image: "fotos/jj.webp",
+    description: ""
   
   
     },
   {
     id: 11,
-    name: "Sandália",
+    name: "Chinelo",
     category: "Calçados",
-    price: 69.90,
-    image: "https://placehold.co/600x600?text=Sandalia",
-    description: "Sandália confortável e versátil."
+    price: 40.90,
+    image: "fotos/kk.webp",
+    description: ""
   
   
   },
   {
     id: 12,
-    name: "Sandália",
-    category: "Calçados",
-    price: 69.90,
-    image: "https://placehold.co/600x600?text=Sandalia",
-    description: "Sandália confortável e versátil."
+    name: "Relógio infantil",
+    category: "Acessórios",
+    price: 37.00,
+    image: "fotos/ll.webp",
+    description: ""
   
   
-    },
+  },
   {
     id: 13,
     name: "Sandália",
     category: "Calçados",
     price: 69.90,
     image: "https://placehold.co/600x600?text=Sandalia",
-    description: "Sandália confortável e versátil."
+    description: ""
+    
+  },
+  {
+    id: 14,
+    name: "Sandália",
+    category: "Calçados",
+    price: 69.90,
+    image: "https://placehold.co/600x600?text=Sandalia",
+    description: ""
+    
+},
+{
+  id: 15,
+  name: "Sandália",
+  category: "Calçados",
+  price: 69.90,
+  image: "https://placehold.co/600x600?text=Sandalia",
+  description: ""
+  
+},
+{
+  id: 16,
+  name: "Sandália",
+  category: "Calçados",
+  price: 69.90,
+  image: "https://placehold.co/600x600?text=Sandalia",
+  description: ""
+  
+},
+{
+  id: 17,
+  name: "Sandália",
+  category: "Calçados",
+  price: 69.90,
+  image: "https://placehold.co/600x600?text=Sandalia",
+  description: ""
+  
+},
+{
+  id: 18,
+  name: "Sandália",
+  category: "Calçados",
+  price: 69.90,
+  image: "https://placehold.co/600x600?text=Sandalia",
+  description: ""
+  
+},
+{
+  id: 19,
+  name: "Sandália",
+  category: "Calçados",
+  price: 69.90,
+  image: "https://placehold.co/600x600?text=Sandalia",
+  description: ""
+  
+},
+{
+  id: 20,
+  name: "Sandália",
+  category: "Calçados",
+  price: 69.90,
+  image: "https://placehold.co/600x600?text=Sandalia",
+  description: ""
+  
+},
+{
+  id: 21,
+  name: "Sandália",
+  category: "Calçados",
+  price: 69.90,
+  image: "https://placehold.co/600x600?text=Sandalia",
+  description: ""
+  
+},
+{
+  id: 22,
+  name: "Sandália",
+  category: "Calçados",
+  price: 69.90,
+  image: "https://placehold.co/600x600?text=Sandalia",
+  description: ""
+  
+},
+{
+  id: 23,
+  name: "Sandália",
+  category: "Calçados",
+  price: 69.90,
+  image: "https://placehold.co/600x600?text=Sandalia",
+  description: ""
+  
+},
+{
+  id: 24,
+  name: "Sandália",
+  category: "Calçados",
+  price: 69.90,
+  image: "https://placehold.co/600x600?text=Sandalia",
+  description: ""
+  
+},
+{
+  id: 25,
+  name: "Sandália",
+  category: "Calçados",
+  price: 69.90,
+  image: "https://placehold.co/600x600?text=Sandalia",
+  description: ""
+  
+},
+{
+  id: 26,
+  name: "Sandália",
+  category: "Calçados",
+  price: 69.90,
+  image: "https://placehold.co/600x600?text=Sandalia",
+  description: ""
   }
+  
+  
 ];
 
 
@@ -405,6 +524,7 @@ function buyProductWhatsApp(id) {
 // PAGINAÇÃO DOS PRODUTOS
 // ==========================================
 
+
 function renderPagination(totalPages) {
   paginationContainer.innerHTML = "";
 
@@ -445,7 +565,14 @@ function renderPagination(totalPages) {
     currentPage === 1
   );
 
-  for (let page = 1; page <= totalPages; page++) {
+  // Mostrar somente 3 páginas por vez
+  let startPage = Math.max(1, currentPage - 1);
+  let endPage = Math.min(totalPages, startPage + 2);
+
+  // Ajustar quando estiver próximo do final
+  startPage = Math.max(1, endPage - 2);
+
+  for (let page = startPage; page <= endPage; page++) {
     createButton(
       page,
       page,
@@ -549,13 +676,16 @@ function renderProducts() {
     card.className = "product-card";
 
     card.innerHTML = `
-      <div class="product-image">
-        <img
-          src="${escapeHTML(product.image)}"
-          alt="${escapeHTML(product.name)}"
-          loading="lazy"
-        >
-      </div>
+     
+<div class="product-image">
+  <img
+    src="${escapeHTML(product.image)}"
+    alt="${escapeHTML(product.name)}"
+    loading="lazy"
+    class="product-photo"
+  >
+</div>
+
 
       <div class="product-info">
 
@@ -897,3 +1027,57 @@ function initializeStore() {
 }
 
 initializeStore();
+
+
+/* ==========================================
+   VISUALIZADOR DE IMAGENS
+========================================== */
+
+const imageLightbox = document.createElement("div");
+
+imageLightbox.className = "image-lightbox";
+
+imageLightbox.innerHTML = `
+  <button class="image-lightbox-close" type="button" aria-label="Fechar">
+    &times;
+  </button>
+  <img src="" alt="Imagem ampliada do produto">
+`;
+
+document.body.appendChild(imageLightbox);
+
+const lightboxImage = imageLightbox.querySelector("img");
+const closeLightbox = imageLightbox.querySelector(".image-lightbox-close");
+
+// Abrir imagem ao clicar
+document.addEventListener("click", (event) => {
+  const photo = event.target.closest(".product-photo");
+
+  if (!photo) return;
+
+  lightboxImage.src = photo.src;
+  lightboxImage.alt = photo.alt;
+
+  imageLightbox.classList.add("active");
+  document.body.style.overflow = "hidden";
+});
+
+// Fechar ao clicar no fundo ou no X
+imageLightbox.addEventListener("click", (event) => {
+  if (
+    event.target === imageLightbox ||
+    event.target === closeLightbox
+  ) {
+    imageLightbox.classList.remove("active");
+    document.body.style.overflow = "";
+    lightboxImage.src = "";
+  }
+});
+
+// Fechar com a tecla ESC
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    imageLightbox.classList.remove("active");
+    lightboxImage.src = "";
+  }
+});
