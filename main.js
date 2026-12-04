@@ -65,7 +65,7 @@ const products = [
   },
   {
     id: 6,
-    name: "Sandália",
+    name: "Sandália Preta",
     category: "Calçados",
     price: 69.90,
     image: "fotos/ff.webp",
@@ -74,7 +74,7 @@ const products = [
   
   {
     id: 7,
-    name: "Camisa verde",
+    name: "Camisa Verde",
     category: "Roupas",
     price: 30.00,
     image: "fotos/gg.webp",
@@ -84,7 +84,7 @@ const products = [
     
   {
     id: 8,
-    name: "Tênis",
+    name: "Tênis Azul",
     category: "Calçados",
     price: 54.00,
     image: "fotos/hh.webp",
@@ -94,7 +94,7 @@ const products = [
   },
   {
     id: 9,
-    name: "Bolsa azul",
+    name: "Bolsa Azul",
     category: "Acessórios",
     price: 66.60,
     image: "fotos/ii.webp",
@@ -104,7 +104,7 @@ const products = [
     },
   {
     id: 10,
-    name: "Camisa social",
+    name: "Camisa Social",
     category: "Roupas",
     price: 115.00,
     image: "fotos/jj.webp",
@@ -114,7 +114,7 @@ const products = [
     },
   {
     id: 11,
-    name: "Chinelo",
+    name: "Chinelo Preto",
     category: "Calçados",
     price: 40.90,
     image: "fotos/kk.webp",
@@ -124,7 +124,7 @@ const products = [
   },
   {
     id: 12,
-    name: "Relógio infantil",
+    name: "Relógio Infantil",
     category: "Acessórios",
     price: 37.00,
     image: "fotos/ll.webp",
@@ -134,55 +134,55 @@ const products = [
   },
   {
     id: 13,
-    name: "Sandália",
-    category: "Calçados",
-    price: 69.90,
-    image: "https://placehold.co/600x600?text=Sandalia",
+    name: "Vestido Vermelho",
+    category: "Roupas",
+    price: 99.90,
+    image: "fotos/mm.webp",
     description: ""
     
   },
   {
     id: 14,
-    name: "Sandália",
+    name: "Chinelo Rosa",
     category: "Calçados",
-    price: 69.90,
-    image: "https://placehold.co/600x600?text=Sandalia",
+    price: 49.00,
+    image: "fotos/nn.webp",
     description: ""
     
 },
 {
   id: 15,
-  name: "Sandália",
-  category: "Calçados",
-  price: 69.90,
-  image: "https://placehold.co/600x600?text=Sandalia",
+  name: "Bolsa Amarela",
+  category: "Acessórios",
+  price: 65.00,
+  image: "fotos/oo.webp",
   description: ""
   
 },
 {
   id: 16,
-  name: "Sandália",
-  category: "Calçados",
-  price: 69.90,
-  image: "https://placehold.co/600x600?text=Sandalia",
+  name: "Camisa Social Roxa",
+  category: "Roupas",
+  price: 100.90,
+  image: "fotos/pp.webp",
   description: ""
   
 },
 {
   id: 17,
-  name: "Sandália",
+  name: "Sapatilha Feminina",
   category: "Calçados",
-  price: 69.90,
-  image: "https://placehold.co/600x600?text=Sandalia",
+  price: 70.90,
+  image: "fotos/qq.webp",
   description: ""
   
 },
 {
   id: 18,
-  name: "Sandália",
-  category: "Calçados",
-  price: 69.90,
-  image: "https://placehold.co/600x600?text=Sandalia",
+  name: "Anel Pedra Rosa",
+  category: "Acessórios",
+  price: 160.00,
+  image: "fotos/rr.webp",
   description: ""
   
 },
